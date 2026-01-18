@@ -1,0 +1,1455 @@
+/* ===================================
+   스마트 트레이더 - 메인 스타일시트
+   =================================== */
+@import url('modal.css');
+
+/* CSS Variables */
+:root {
+    /* Colors - Light Mode */
+    --bg-primary: #FFFFFF;
+    --bg-secondary: #F8FAFC;
+    --bg-tertiary: #F1F5F9;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-tertiary: #94A3B8;
+    --border-color: #E2E8F0;
+    --accent-primary: #2563EB;
+    --accent-secondary: #7C3AED;
+    --accent-gradient: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+    --positive: #10B981;
+    --negative: #EF4444;
+    --warning: #F59E0B;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+    /* Spacing */
+    --header-height: 64px;
+    --ticker-height: 44px;
+    --mobile-nav-height: 64px;
+
+    /* Border Radius */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-base: 250ms ease;
+    --transition-slow: 350ms ease;
+}
+
+/* Dark Mode */
+[data-theme="dark"] {
+    --bg-primary: #0D1117;
+    --bg-secondary: #161B22;
+    --bg-tertiary: #21262D;
+    --text-primary: #E6EDF3;
+    --text-secondary: #8B949E;
+    --text-tertiary: #6E7681;
+    --border-color: #30363D;
+    --accent-primary: #58A6FF;
+    --accent-secondary: #A371F7;
+    --positive: #3FB950;
+    --negative: #F85149;
+    --warning: #D29922;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6);
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+
+/* ===================================
+   Header
+   =================================== */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--header-height);
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    background: rgba(var(--bg-primary), 0.95);
+}
+
+.header-container {
+    max-width: 1400px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon svg {
+    width: 36px;
+    height: 36px;
+}
+
+.logo-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.main-nav {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-link {
+    padding: 8px 16px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+}
+
+.nav-link:hover {
+    color: var(--text-primary);
+    background: var(--bg-tertiary);
+}
+
+.nav-link.active {
+    color: var(--accent-primary);
+    background: rgba(37, 99, 235, 0.1);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.icon-btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+}
+
+.icon-btn:hover {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.theme-toggle .sun-icon {
+    display: block;
+}
+
+.theme-toggle .moon-icon {
+    display: none;
+}
+
+[data-theme="dark"] .theme-toggle .sun-icon {
+    display: none;
+}
+
+[data-theme="dark"] .theme-toggle .moon-icon {
+    display: block;
+}
+
+.login-btn {
+    padding: 10px 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: white;
+    background: var(--accent-gradient);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+}
+
+.login-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobile-menu-btn span {
+    width: 22px;
+    height: 2px;
+    background: var(--text-primary);
+    border-radius: 2px;
+    transition: all var(--transition-fast);
+}
+
+/* ===================================
+   Ticker Bar
+   =================================== */
+.ticker-bar {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    height: var(--ticker-height);
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 999;
+    overflow: hidden;
+}
+
+/* TradingView Widget Container */
+.tradingview-widget-container {
+    height: 100%;
+    width: 100%;
+}
+
+.tradingview-widget-container__widget {
+    height: 100%;
+    width: 100%;
+}
+
+/* Hide TradingView copyright */
+.tradingview-widget-copyright {
+    display: none !important;
+}
+
+/* Fallback ticker styles (for custom implementation) */
+.ticker-container {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    gap: 32px;
+    padding: 0 24px;
+    animation: ticker-scroll 30s linear infinite;
+}
+
+@keyframes ticker-scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.ticker-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+}
+
+.ticker-name {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.ticker-price {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.ticker-change {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+}
+
+.ticker-change.positive {
+    color: var(--positive);
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.ticker-change.negative {
+    color: var(--negative);
+    background: rgba(239, 68, 68, 0.1);
+}
+
+/* ===================================
+   Main Content
+   =================================== */
+.main-content {
+    margin-top: calc(var(--header-height) + var(--ticker-height));
+    padding: 24px;
+    min-height: calc(100vh - var(--header-height) - var(--ticker-height));
+}
+
+.content-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 24px;
+}
+
+/* ===================================
+   News Feed
+   =================================== */
+.news-feed {
+    background: var(--bg-primary);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.feed-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.feed-header h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.feed-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.feed-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.tab-btn {
+    padding: 8px 16px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    white-space: nowrap;
+    transition: all var(--transition-fast);
+}
+
+.tab-btn:hover {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.tab-btn.active {
+    background: var(--accent-primary);
+    color: white;
+}
+
+.news-list {
+    padding: 0;
+}
+
+/* News Card */
+.news-card {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.news-card:hover {
+    background: var(--bg-secondary);
+}
+
+.news-card:last-child {
+    border-bottom: none;
+}
+
+.news-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.news-time {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+}
+
+.news-source {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    padding: 2px 8px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-sm);
+}
+
+.news-tag {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: var(--radius-sm);
+}
+
+.news-tag.urgent {
+    color: var(--negative);
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.news-tag.positive {
+    color: var(--positive);
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.news-title {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.news-summary {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.news-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8125rem;
+    color: var(--text-tertiary);
+    transition: all var(--transition-fast);
+}
+
+.action-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.action-btn:hover {
+    color: var(--accent-primary);
+}
+
+.action-btn.liked {
+    color: var(--negative);
+}
+
+.load-more-btn {
+    width: 100%;
+    padding: 16px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+    border-top: 1px solid var(--border-color);
+    transition: all var(--transition-fast);
+}
+
+.load-more-btn:hover {
+    background: var(--bg-secondary);
+}
+
+/* ===================================
+   Sidebar
+   =================================== */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.widget {
+    background: var(--bg-primary);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+}
+
+.widget-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+}
+
+.widget-title svg {
+    color: var(--accent-primary);
+}
+
+/* Market Widget */
+.market-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.market-tab {
+    flex: 1;
+    padding: 8px 12px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+}
+
+.market-tab:hover {
+    background: var(--bg-secondary);
+}
+
+.market-tab.active {
+    background: var(--accent-primary);
+    color: white;
+}
+
+.market-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.market-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+}
+
+.market-item:hover {
+    background: var(--bg-tertiary);
+}
+
+.market-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.market-rank {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    width: 20px;
+}
+
+.market-coin {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.market-price {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+}
+
+.market-change {
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.market-change.positive {
+    color: var(--positive);
+}
+
+.market-change.negative {
+    color: var(--negative);
+}
+
+/* Trending Widget */
+.keyword-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.keyword-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-xl);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+}
+
+.keyword-tag:hover {
+    background: var(--accent-primary);
+    color: white;
+}
+
+.keyword-tag .rank {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+}
+
+.keyword-tag:hover .rank {
+    color: white;
+}
+
+/* Fear & Greed Widget */
+.fear-greed-meter {
+    text-align: center;
+}
+
+.meter-value {
+    font-size: 3rem;
+    font-weight: 800;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.meter-label {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--positive);
+    margin-bottom: 16px;
+}
+
+.meter-bar {
+    height: 8px;
+    background: var(--bg-tertiary);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.meter-fill {
+    height: 100%;
+    background: var(--accent-gradient);
+    border-radius: 4px;
+    transition: width var(--transition-slow);
+}
+
+
+
+/* ===================================
+   Mobile Navigation
+   =================================== */
+.mobile-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--mobile-nav-height);
+    background: var(--bg-primary);
+    border-top: 1px solid var(--border-color);
+    z-index: 1000;
+}
+
+.mobile-nav-link {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 0.6875rem;
+    color: var(--text-tertiary);
+    transition: all var(--transition-fast);
+}
+
+.mobile-nav-link.active,
+.mobile-nav-link:hover {
+    color: var(--accent-primary);
+}
+
+/* ===================================
+   Footer
+   =================================== */
+.footer {
+    background: var(--bg-primary);
+    border-top: 1px solid var(--border-color);
+    padding: 48px 24px 24px;
+    margin-top: 48px;
+}
+
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.footer-top {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 48px;
+    margin-bottom: 48px;
+}
+
+.footer-brand .logo {
+    margin-bottom: 16px;
+}
+
+.footer-desc {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 300px;
+}
+
+.footer-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+.footer-col h4 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+}
+
+.footer-col a {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    transition: color var(--transition-fast);
+}
+
+.footer-col a:hover {
+    color: var(--accent-primary);
+}
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+}
+
+.footer-bottom p {
+    font-size: 0.8125rem;
+    color: var(--text-tertiary);
+}
+
+.social-links {
+    display: flex;
+    gap: 16px;
+}
+
+.social-links a {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+}
+
+.social-links a:hover {
+    color: var(--accent-primary);
+    background: var(--bg-tertiary);
+}
+
+/* ===================================
+   Responsive Design
+   =================================== */
+@media (max-width: 1200px) {
+    .content-container {
+        grid-template-columns: 1fr 320px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .content-container {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .main-nav {
+        display: none;
+    }
+
+    .mobile-menu-btn {
+        display: flex;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-container {
+        padding: 0 16px;
+    }
+
+    .main-content {
+        padding: 16px;
+        margin-bottom: var(--mobile-nav-height);
+    }
+
+    .sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .mobile-nav {
+        display: flex;
+    }
+
+
+
+    .footer-top {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .footer-links {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+    }
+
+    .header-right .login-btn,
+    .header-right .search-btn {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .feed-header {
+        padding: 16px;
+    }
+
+    .news-card {
+        padding: 16px;
+    }
+
+    .widget {
+        padding: 16px;
+    }
+
+    .footer-links {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===================================
+   Animations
+   =================================== */
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+}
+
+@keyframes slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.news-card {
+    animation: slide-up var(--transition-base) ease-out;
+}
+
+/* New news highlight */
+.news-card.new {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(124, 58, 237, 0.05) 100%);
+    border-left: 3px solid var(--accent-primary);
+}
+
+/* Loading skeleton */
+.skeleton {
+    background: linear-gradient(90deg, var(--bg-tertiary) 25%, var(--bg-secondary) 50%, var(--bg-tertiary) 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+    border-radius: var(--radius-sm);
+}
+
+@keyframes skeleton-loading {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* ===================================
+   Market Widget Enhancements
+   =================================== */
+.market-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+}
+
+.market-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    gap: 12px;
+    color: var(--text-tertiary);
+    font-size: 0.875rem;
+}
+
+.spinner {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--bg-tertiary);
+    border-top-color: var(--accent-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.update-time {
+    font-size: 0.6875rem;
+    font-weight: 400;
+    color: var(--text-tertiary);
+    margin-left: auto;
+}
+
+/* ===================================
+   News Category Badge
+   =================================== */
+.news-category-badge {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    padding: 2px 8px;
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    border-radius: var(--radius-sm);
+}
+
+.no-news {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    color: var(--text-tertiary);
+    font-size: 0.9375rem;
+}
+
+/* Tab button count badge */
+.tab-btn .count {
+    font-size: 0.6875rem;
+    background: var(--accent-primary);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 10px;
+    margin-left: 4px;
+}
+
+/* ===================================
+   Real-time Indicator
+   =================================== */
+.live-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--positive);
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--positive);
+    border-radius: 50%;
+    animation: blink 1.5s ease-in-out infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* ===================================
+   Enhanced Market Item
+   =================================== */
+.market-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+}
+
+.market-item:hover {
+    background: var(--bg-tertiary);
+    transform: translateX(4px);
+}
+
+.market-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Price flash animation */
+.price-up {
+    animation: flash-green 0.5s ease-out;
+}
+
+.price-down {
+    animation: flash-red 0.5s ease-out;
+}
+
+@keyframes flash-green {
+    0% {
+        background-color: rgba(16, 185, 129, 0.3);
+    }
+
+    100% {
+        background-color: transparent;
+    }
+}
+
+@keyframes flash-red {
+    0% {
+        background-color: rgba(239, 68, 68, 0.3);
+    }
+
+    100% {
+        background-color: transparent;
+    }
+}
+
+/* ===================================
+   Responsive Enhancements
+   =================================== */
+@media (max-width: 768px) {
+    .update-time {
+        display: none;
+    }
+
+    .news-category-badge {
+        display: none;
+    }
+}
+
+/* ===================================
+   News Loading & Error States
+   =================================== */
+.news-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    gap: 16px;
+    color: var(--text-tertiary);
+    font-size: 0.9375rem;
+}
+
+.news-error {
+    padding: 12px 16px;
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--negative);
+    font-size: 0.8125rem;
+    border-radius: var(--radius-md);
+    margin-top: 12px;
+    animation: slide-up var(--transition-fast) ease-out;
+}
+
+.refresh-btn {
+    padding: 10px 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+    background: transparent;
+    border: 1px solid var(--accent-primary);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.refresh-btn:hover {
+    background: var(--accent-primary);
+    color: white;
+}
+
+/* ===================================
+   News Card with Thumbnail
+   =================================== */
+.news-content {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.news-thumbnail {
+    width: 120px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    flex-shrink: 0;
+}
+
+.news-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.news-title a {
+    color: var(--text-primary);
+    transition: color var(--transition-fast);
+}
+
+.news-title a:hover {
+    color: var(--accent-primary);
+}
+
+/* Live indicator in header */
+.feed-header h1 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.feed-header .live-indicator {
+    font-size: 0.75rem;
+}
+
+.feed-header .live-indicator .update-time {
+    font-size: 0.6875rem;
+    color: var(--text-tertiary);
+    margin-left: 8px;
+}
+
+/* ===================================
+   Responsive for Thumbnails
+   =================================== */
+@media (max-width: 768px) {
+    .news-content {
+        flex-direction: column-reverse;
+    }
+
+    .news-thumbnail {
+        width: 100%;
+        height: 180px;
+    }
+
+    .feed-header h1 {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
+
+/* ===================================
+   News Source Badges (출처별 스타일)
+   =================================== */
+.news-source-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: var(--radius-xl);
+    white-space: nowrap;
+}
+
+/* 한국 미디어 */
+.news-source-badge.korean {
+    background: linear-gradient(135deg, #0066CC 0%, #003366 100%);
+    color: white;
+}
+
+/* 해외 미디어 */
+.news-source-badge.global {
+    background: linear-gradient(135deg, #6B7280 0%, #374151 100%);
+    color: white;
+}
+
+/* 거래소 공지 */
+.news-source-badge.exchange {
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+    color: white;
+}
+
+/* 태그 스타일 확장 */
+.news-tag.normal {
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+}
+
+.news-tag.warning {
+    background: rgba(245, 158, 11, 0.15);
+    color: #D97706;
+}
+
+/* 출처별 카드 좌측 보더 */
+.news-card[data-source^="block"],
+.news-card[data-source^="token"],
+.news-card[data-source^="coin"] {
+    border-left: 3px solid #0066CC;
+}
+
+.news-card[data-source="cointelegraph"],
+.news-card[data-source="coindesk"],
+.news-card[data-source="theblock"] {
+    border-left: 3px solid #6B7280;
+}
+
+.news-card[data-source="upbit"],
+.news-card[data-source="bithumb"] {
+    border-left: 3px solid #F59E0B;
+}
+
+/* 탭 버튼 이모지 스타일 */
+.tab-btn[data-filter="korean"]::before,
+.tab-btn[data-filter="global"]::before,
+.tab-btn[data-filter="exchange"]::before {
+    margin-right: 4px;
+}
+
+/* 다크 모드 출처 배지 조정 */
+[data-theme="dark"] .news-source-badge.korean {
+    background: linear-gradient(135deg, #1E40AF 0%, #1E3A8A 100%);
+}
+
+[data-theme="dark"] .news-source-badge.global {
+    background: linear-gradient(135deg, #4B5563 0%, #1F2937 100%);
+}
+
+[data-theme="dark"] .news-source-badge.exchange {
+    background: linear-gradient(135deg, #D97706 0%, #B45309 100%);
+}
+
+/* 소스 카운트 표시 */
+.source-count {
+    font-size: 0.6875rem;
+    color: var(--text-tertiary);
+    margin-left: 8px;
+}
+
+/* 필터 탭 활성 상태 개선 */
+.tab-btn[data-filter] {
+    transition: all var(--transition-fast);
+}
+
+.tab-btn[data-filter]:hover {
+    transform: translateY(-1px);
+}
+
+.tab-btn[data-filter].active {
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+}
+
+/* ===================================
+   급속보 (Breaking News) 스타일
+   =================================== */
+.tab-btn.breaking {
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+    color: white;
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.tab-btn.breaking:hover {
+    background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+}
+
+.tab-btn.breaking.active {
+    box-shadow: 0 2px 12px rgba(239, 68, 68, 0.5);
+}
+
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+    }
+}
+
+/* 속보 (Market Watch) 배지 */
+.news-source-badge.coinness {
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+    color: white;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    animation: urgent-flash 3s ease-in-out infinite;
+}
+
+@keyframes urgent-flash {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.85;
+    }
+}
+
+/* 코인니스 뉴스 카드 강조 */
+.news-card[data-source="coinness"] {
+    border-left: 3px solid #EF4444;
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.03) 0%, transparent 100%);
+}
+
+[data-theme="dark"] .news-card[data-source="coinness"] {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.08) 0%, transparent 100%);
+}
+
+.news-title {
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.news-title:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+/* 급속보 새 뉴스 애니메이션 */
+.news-card[data-source="coinness"].new {
+    animation: slide-in-flash 0.5s ease-out;
+}
+
+@keyframes slide-in-flash {
+    0% {
+        transform: translateX(-20px);
+        opacity: 0;
+        background-color: rgba(239, 68, 68, 0.2);
+    }
+
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+        background-color: transparent;
+    }
+}
+
+/* ===================================
+   공포 & 탐욕 지수 위젯 스타일 (이미지로 대체되어 제거됨)
+   =================================== */
+.fear-greed-container {
+    padding: 10px 0;
+    text-align: center;
+}
